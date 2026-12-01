@@ -104,6 +104,14 @@ const QUAD = " ▘▝▀▖▌▞▛▗▚▐▜▄▙▟█"
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
 const hex = (c: number[]) => "#" + c.map((n) => Math.round(Math.min(255, Math.max(0, n))).toString(16).padStart(2, "0")).join("")
 const mean = (cs: number[][]) => [0, 1, 2].map((k) => cs.reduce((a, c) => a + c[k]!, 0) / cs.length)
+// Bias the average slightly toward a sampled colour. This preserves gradients (such as the rings
+// in 1Password 7) while avoiding quite so many muddy midpoint colours at sharp boundaries.
+const representative = (cs: number[][]) => {
+  const error = (x: number[]) => cs.reduce((sum, c) => sum + c.reduce((e, v, k) => e + (v - x[k]!) ** 2, 0), 0)
+  const medoid = cs.reduce((best, candidate) => error(candidate) < error(best) ? candidate : best)
+  const avg = mean(cs)
+  return avg.map((v, k) => v * 0.7 + medoid[k]! * 0.3)
+}
 
 function draw(g: string[]): Line[] {
   const rows: Line[] = []
@@ -130,13 +138,13 @@ function draw(g: string[]): Line[] {
         continue
       }
       // all four are opaque: pick the two-colour split (foreground / background) that loses the least detail
-      const all = mean(cols) // a plain block of one colour is the starting point to beat
+      const all = representative(cols) // a plain block uses an actual sampled colour
       let best = { err: cols.reduce((e, x) => e + (x[0]! - all[0]!) ** 2 + (x[1]! - all[1]!) ** 2 + (x[2]! - all[2]!) ** 2, 0), mask: 15, fg: all, bg: all }
       for (let mask = 1; mask < 15; mask++) {
         const a = [0, 1, 2, 3].filter((k) => mask & (1 << k)).map((k) => cols[k]!)
         const b = [0, 1, 2, 3].filter((k) => !(mask & (1 << k))).map((k) => cols[k]!)
-        const ma = mean(a)
-        const mb = mean(b)
+        const ma = representative(a)
+        const mb = representative(b)
         let err = 0
         for (const x of a) for (let k = 0; k < 3; k++) err += (x[k]! - ma[k]!) ** 2
         for (const x of b) for (let k = 0; k < 3; k++) err += (x[k]! - mb[k]!) ** 2
