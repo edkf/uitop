@@ -136,7 +136,7 @@ export const spotBox = new BoxRenderable(renderer, {
   position: "absolute",
   zIndex: 101,
   border: false,
-  backgroundColor: C.modalBg,
+  backgroundColor: C.spotBg,
   flexDirection: "column",
 } as any)
 export const spotText = mk("spotText", { flexGrow: 1 }, undefined, (dir) => spotMove(dir))
@@ -146,6 +146,6 @@ renderer.root.add(spotBox)
 // Boxes keep their own colours, so repaint them when the palette changes.
 onTheme(() => {
   modal.backgroundColor = C.modalBg
-  spotBox.backgroundColor = C.modalBg
+  spotBox.backgroundColor = C.spotBg
   backdrop.backgroundColor = theme.light ? RGBA.fromInts(255, 255, 255, 175) : RGBA.fromInts(0, 0, 0, 175)
 })

@@ -19,6 +19,7 @@ const DARK = {
   sep: "#30363d",
   faint: "#6e7681", // the chevron of a sort heading that is not the active one
   modalBg: "#161b22",
+  spotBg: "#0d1117", // the search box: replaced by the terminal's own background once we know it
   icon: "#8b949e",
 }
 const LIGHT: typeof DARK = {
@@ -39,16 +40,18 @@ const LIGHT: typeof DARK = {
   sep: "#d0d7de",
   faint: "#8c959f",
   modalBg: "#f6f8fa",
+  spotBg: "#ffffff",
   icon: "#6e7781",
 }
 export const C: typeof DARK = { ...DARK }
-export const theme = { light: false }
+export const theme = { light: false, termBg: null as string | null } // termBg: the terminal's real background, if it told us
 const listeners: (() => void)[] = []
 /** Run `fn` whenever the palette changes (for things that hold a colour themselves, like the modal boxes). */
 export const onTheme = (fn: () => void) => listeners.push(fn)
 export const setTheme = (mode: "dark" | "light") => {
   theme.light = mode === "light"
   Object.assign(C, theme.light ? LIGHT : DARK)
+  if (theme.termBg) C.spotBg = theme.termBg
   for (const fn of listeners) fn()
 }
 /** Best guess before the terminal answers: COLORFGBG ("fg;bg", bg 7 or 15 means light). */
