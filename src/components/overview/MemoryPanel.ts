@@ -13,7 +13,7 @@ export const memPanel = (m: Metrics) => (pw: number, ph: number): Line[] => {
   const [memWordL, memC] = m.memory
   const mem = state.mem
   return panel(
-    "Memory",
+    "≣ Memory",
     pw,
     ph,
     (iw, ih) => {

@@ -28,7 +28,7 @@ const topList = (title: string, rank: Proc[], val: (p: Proc) => [string, string,
   )
 
 export const topCpuPanel = (_m: Metrics) =>
-  topList("Using the most CPU", [...state.procs].sort((a, b) => b.cpu - a.cpu), (p) => [`${p.cpu.toFixed(1)}%`.padStart(6), pctColor(p.cpu * 2), p.cpu])
+  topList("⊡ Using the most CPU", [...state.procs].sort((a, b) => b.cpu - a.cpu), (p) => [`${p.cpu.toFixed(1)}%`.padStart(6), pctColor(p.cpu * 2), p.cpu])
 
 export const topMemPanel = (_m: Metrics) =>
-  topList("Using the most memory", [...state.procs].sort((a, b) => b.rss - a.rss), (p) => [fmtMem(p.rss).padStart(7), memColor(p.rss), (p.rss / 1048576) * 25])
+  topList("≣ Using the most memory", [...state.procs].sort((a, b) => b.rss - a.rss), (p) => [fmtMem(p.rss).padStart(7), memColor(p.rss), (p.rss / 1048576) * 25])

@@ -15,8 +15,9 @@ import { app } from "../ui/hooks"
 import { renderer } from "../ui/renderer"
 
 export const ICON_ROWS = 7 // the icon's height in rows
-const GW = 28 // the cached picture: 28 x 14 sub-pixels (2 per cell), whatever the icon's drawn width
-const GH = 2 * ICON_ROWS
+const GH = 48 // the cached picture is 96 x 48, finer than any drawn icon, and is averaged down when drawn
+const GW = 2 * GH
+const DH = 2 * ICON_ROWS // the drawn icon's height in sub-pixels (2 per cell)
 const MARK_SCALE = 0.6 // how much of the tile the "i" fills (1 = edge to edge)
 export const ICON_RADIUS = 0.3 // corner roundness as a fraction of the icon's side (0 = square)
 
@@ -37,7 +38,7 @@ function inside(x: number, y: number, cols: number): boolean {
 }
 
 const DIR = join(homedir(), ".cache", "uitop")
-const CACHE_FILE = join(DIR, "icons-v9.json")
+const CACHE_FILE = join(DIR, "icons-v10.json")
 /** GW*GH colours ("#rrggbb", or "" for see-through), or null when the app has no usable icon. */
 type Grid = string[] | null
 /** Where an icon comes from: a macOS .app bundle, or an icon name to look up on Linux. */
@@ -118,6 +119,24 @@ const representative = (cs: number[][]) => {
   return avg.map((v, k) => v * 0.7 + medoid[k]! * 0.3)
 }
 
+/** The average colour of the cached picture over a box (fractions of the icon's side), or "" if mostly see-through.
+ *  Averaging, rather than picking the nearest pixel, keeps every drawn pixel the same size at any icon width. */
+function sample(g: string[], x0: number, x1: number, y0: number, y1: number): string {
+  const xa = Math.floor(x0 * GW)
+  const xb = Math.max(xa + 1, Math.ceil(x1 * GW))
+  const ya = Math.floor(y0 * GH)
+  const yb = Math.max(ya + 1, Math.ceil(y1 * GH))
+  const got: number[][] = []
+  let n = 0
+  for (let y = ya; y < yb; y++)
+    for (let x = xa; x < xb; x++) {
+      n++
+      const c = g[Math.min(GH - 1, y) * GW + Math.min(GW - 1, x)]
+      if (c) got.push(rgb(c))
+    }
+  return got.length * 2 < n ? "" : hex(mean(got))
+}
+
 function draw(g: string[], width: number): Line[] {
   const rows: Line[] = []
   for (let r = 0; r < ICON_ROWS; r++) {
@@ -127,11 +146,11 @@ function draw(g: string[], width: number): Line[] {
       const q = [0, 1, 2, 3].map((k) => {
         const sx = 2 * c + (k & 1)
         const sy = 2 * r + (k >> 1)
-        // position in columns (the icon is cols wide and, being square, cols tall), then the nearest cached pixel
+        // position in columns (the icon is cols wide and, being square, cols tall)
         const fx = (sx + 0.5) / (2 * width)
-        const fy = (sy + 0.5) / GH
+        const fy = (sy + 0.5) / DH
         if (!inside(fx * width, fy * width, width)) return ""
-        return g[Math.min(GH - 1, Math.floor(fy * GH)) * GW + Math.min(GW - 1, Math.floor(fx * GW))] || ""
+        return sample(g, sx / (2 * width), (sx + 1) / (2 * width), sy / DH, (sy + 1) / DH)
       })
       const solid = [0, 1, 2, 3].filter((k) => q[k])
       if (!solid.length) {

@@ -12,7 +12,7 @@ import { state } from "../../state"
 export const cpuPanel = (m: Metrics) => (pw: number, ph: number): Line[] => {
   const [cpuWordL, cpuC] = m.cpu
   return panel(
-    "CPU",
+    "⊡ CPU",
     pw,
     ph,
     (iw, ih) => {

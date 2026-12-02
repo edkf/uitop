@@ -1,6 +1,5 @@
 // The Overview dashboard: a 2 × 3 grid of blocks joined by thin lines.
 import { navEdgeBg } from "../Browse"
-import { aboutPanel } from "./AboutPanel"
 import { cpuPanel } from "./CpuPanel"
 import { memPanel } from "./MemoryPanel"
 import { hjoin, splitW } from "./Panel"
@@ -8,7 +7,7 @@ import { programsPanel } from "./ProgramsPanel"
 import { topCpuPanel, topMemPanel } from "./TopList"
 import { getMetrics } from "./metrics"
 import { Line, pad } from "../../lib/line"
-import { C, mode } from "../../lib/theme"
+import { C, PADY, mode } from "../../lib/theme"
 import { state } from "../../state"
 import { listView, set } from "../../ui/renderer"
 
@@ -44,10 +43,10 @@ function draw(ow: number, B: number): void {
     above = seps(ws)
   }
   if (cw >= 70) {
-    // 3 rows × 2 columns. The first row takes whatever the other two don't need.
+    // 3 rows (the last one is a single full-width block). The first row takes whatever the other two don't need.
     const avail = B - 2 // two rule rows between the three rows of blocks
     let r2 = 9
-    let r3 = 10
+    let r3 = Math.min(10, state.model.sections.filter((x) => !x.isAll).length + 1 + 2 * PADY) // just tall enough for its rows
     let r1 = avail - r2 - r3
     while (r1 < 11 && (r3 > 8 || r2 > 8)) {
       if (r3 > 8) r3--
@@ -57,9 +56,9 @@ function draw(ow: number, B: number): void {
     r1 = Math.max(6, r1)
     grid([{ weight: 1, make: cpuPanel(m) }, { weight: 1, make: memPanel(m) }], r1)
     grid([{ weight: 1, make: topCpuPanel(m) }, { weight: 1, make: topMemPanel(m) }], r2)
-    grid([{ weight: 1, make: programsPanel(m) }, { weight: 1, make: aboutPanel(m) }], r3)
+    grid([{ weight: 1, make: programsPanel(m) }], r3)
   } else {
-    for (const [mkp, h] of [[cpuPanel(m), 12], [memPanel(m), 11], [topCpuPanel(m), 10], [topMemPanel(m), 10], [programsPanel(m), 10], [aboutPanel(m), 13]] as const) {
+    for (const [mkp, h] of [[cpuPanel(m), 12], [memPanel(m), 11], [topCpuPanel(m), 10], [topMemPanel(m), 10], [programsPanel(m), 10]] as const) {
       if (blocks.length) blocks.push(ruleRow([], []))
       blocks.push(...mkp(cw, h))
     }

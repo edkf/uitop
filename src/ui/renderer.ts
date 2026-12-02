@@ -3,7 +3,7 @@ import { BoxRenderable, type MouseEvent, RGBA, TextRenderable, createCliRenderer
 import { enter, moveNav, openProc, selectItem, setNav } from "../actions/navigation"
 import { spotMove } from "../actions/search"
 import { Line, toContent } from "../lib/line"
-import { C, PADY, onTheme, theme } from "../lib/theme"
+import { C, NAV_TOP, PADY, onTheme, theme } from "../lib/theme"
 import { curItem, curSection, membersOf, state } from "../state"
 import { app } from "./hooks"
 
@@ -49,8 +49,8 @@ export const browseView = mk(
   "c1",
   {},
   (_lx, ly) => {
-    const name = state.model.navList[ly - PADY]
-    if (ly >= PADY && name) setNav(name)
+    const name = state.model.navList[ly - NAV_TOP]
+    if (ly >= NAV_TOP && name) setNav(name)
   },
   (dir) => moveNav(dir),
 )

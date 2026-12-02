@@ -4,6 +4,7 @@ import { closeSpot, jumpTo, spotMove, spotResults, startSearch } from "./actions
 import { askStop, doStop } from "./actions/stop"
 import { openProc } from "./actions/navigation"
 import { closeProc } from "./components/ProcModal"
+import { OVERVIEW } from "./model/types"
 import { Target, groupTarget, infoOf, state } from "./state"
 import { app } from "./ui/hooks"
 import { renderer } from "./ui/renderer"
@@ -112,13 +113,13 @@ renderer.keyInput.on("keypress", (key) => {
         moveNav(key.shift ? -1 : 1)
         break
       case "c":
-        setSort("cpu", state.focus === 2)
+        if (state.nav !== OVERVIEW) setSort("cpu", state.focus === 2)
         break
       case "m":
-        setSort("mem", state.focus === 2)
+        if (state.nav !== OVERVIEW) setSort("mem", state.focus === 2)
         break
       case "n":
-        setSort("name", state.focus === 2)
+        if (state.nav !== OVERVIEW) setSort("name", state.focus === 2)
         break
       case "r":
         if (state.focus === 2) state.mdesc = !state.mdesc

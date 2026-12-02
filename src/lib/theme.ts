@@ -102,3 +102,4 @@ export const SELECTED = "▸" // marks the selected page in the sidebar (the rig
 export const COLGAP = 3 // blank columns between the CPU and Memory columns
 export const PADY = 1 // rows
 export const PADX = 2 * PADY // columns
+export const NAV_TOP = PADY + 3 // sidebar rows above the first nav entry: padding, computer name, chip, blank
