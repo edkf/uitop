@@ -19,6 +19,7 @@ export function renderConfirmModal(): void {
   const force = c.sig === "SIGKILL"
   const what = c.proc ? "process" : "program"
   const risky = c.info.kind === "System" || c.info.kind === "Service" || c.p.user !== me
+  modal.backgroundColor = C.modalBg
   modal.width = mw
   modal.height = mh
   modal.left = Math.max(0, Math.floor((W - mw) / 2))

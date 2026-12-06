@@ -16,6 +16,7 @@ export function renderProcModal(): void {
   if (pm && !p) state.procModal = null // the process is gone
   if (!pm || !p || state.confirm) return
   backdrop.visible = modal.visible = true
+  modal.backgroundColor = C.spotBg // same terminal background as the search box
   const W = renderer.width
   const H = renderer.height
   const mw = Math.min(72, W - 4)

@@ -4,6 +4,14 @@ A terminal system monitor for people who don't read process tables.
 
 uitop lists every running program in plain language, folds helper processes into the app they belong to, and shows what is slowing your computer down. Built with [Bun](https://bun.sh) and [OpenTUI](https://opentui.com).
 
+## Install
+
+```sh
+brew install edkf/tap/uitop
+```
+
+Or download a binary for your platform from the [Releases](https://github.com/edkf/uitop/releases) page, or run from source with `bun install && bun start`.
+
 ## What it does
 
 - **Overview.** A dashboard of six blocks: CPU, Memory, the programs using the most CPU, the programs using the most memory, programs per section, and facts about the machine (system, processor, uptime, disk, load). CPU and memory keep a live history chart.

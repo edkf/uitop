@@ -21,7 +21,6 @@ build() { # $1 = target or "native", $2 = outfile
   [[ "$target" != native ]] && args+=(--target="bun-$target")
   echo "-> $out (${target}, v$VERSION)"
   "$BUN" build --compile --minify ${args[@]+"${args[@]}"} \
-    --define "process.env.UITOP_VERSION=\"$VERSION\"" \
     src/index.ts --outfile "$out"
 }
 
