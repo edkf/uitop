@@ -10,7 +10,6 @@ cat <<RUBY
 class Uitop < Formula
   desc "Terminal system monitor for people who don't read process tables"
   homepage "https://github.com/edkf/uitop"
-  version "${V}"
   # PolyForm Noncommercial is not in the SPDX list Homebrew knows.
   license :cannot_represent
 
