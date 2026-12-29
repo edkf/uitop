@@ -153,7 +153,7 @@ export const gameBox = new BoxRenderable(renderer, {
   height: "100%",
   zIndex: 200,
   border: false,
-  backgroundColor: C.modalBg,
+  backgroundColor: C.spotBg, // the terminal's own background
   flexDirection: "column",
 } as any)
 export const gameText = mk("gameText", { flexGrow: 1 })
@@ -164,6 +164,6 @@ renderer.root.add(gameBox)
 onTheme(() => {
   modal.backgroundColor = C.modalBg
   spotBox.backgroundColor = C.spotBg
-  gameBox.backgroundColor = C.modalBg
+  gameBox.backgroundColor = C.spotBg
   backdrop.backgroundColor = theme.light ? RGBA.fromInts(255, 255, 255, 175) : RGBA.fromInts(0, 0, 0, 175)
 })
