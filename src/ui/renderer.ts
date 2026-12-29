@@ -143,9 +143,27 @@ export const spotText = mk("spotText", { flexGrow: 1 }, undefined, (dir) => spot
 spotBox.add(spotText)
 spotBox.visible = false
 renderer.root.add(spotBox)
+// Memory Invaders: a full-screen box above everything else.
+export const gameBox = new BoxRenderable(renderer, {
+  id: "game",
+  position: "absolute",
+  left: 0,
+  top: 0,
+  width: "100%",
+  height: "100%",
+  zIndex: 200,
+  border: false,
+  backgroundColor: C.modalBg,
+  flexDirection: "column",
+} as any)
+export const gameText = mk("gameText", { flexGrow: 1 })
+gameBox.add(gameText)
+gameBox.visible = false
+renderer.root.add(gameBox)
 // Boxes keep their own colours, so repaint them when the palette changes.
 onTheme(() => {
   modal.backgroundColor = C.modalBg
   spotBox.backgroundColor = C.spotBg
+  gameBox.backgroundColor = C.modalBg
   backdrop.backgroundColor = theme.light ? RGBA.fromInts(255, 255, 255, 175) : RGBA.fromInts(0, 0, 0, 175)
 })

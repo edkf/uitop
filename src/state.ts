@@ -2,6 +2,7 @@
 import os from "node:os"
 import { DiskInfo, MemInfo, Proc } from "./data/system"
 import { Info, describe } from "./model/describe"
+import type { Game } from "./actions/game"
 import { Item, Model, OVERVIEW, Section, SortKey } from "./model/types"
 
 export const me = os.userInfo().username
@@ -18,6 +19,7 @@ export const state = {
   mdesc: true,
   spot: { open: false, query: "", sel: 0, top: 0 },
   paused: false,
+  game: null as null | Game, // Memory Invaders, while it is open
   help: false,
   cores: false,
   status: "",

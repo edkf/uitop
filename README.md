@@ -61,6 +61,7 @@ Press `?` inside uitop to see every shortcut, and `q` to quit.
 - **Quick search.** Press `/` to search by name, PID, owner or command.
 - **Safe stop.** Close program and Force stop always ask first. Risky targets, such as system programs and other users' processes, default to "No".
 - **Mouse and keyboard.** Use either.
+- **Memory Man.** Press `g` for a tiny Pac-Man. The 5 apps that use the most memory sit in the maze, every one on a spot Pac-Man can reach. Eat one and that app is closed, for real: first asked politely (SIGTERM), then force-stopped (SIGKILL) if it is still running 3 seconds later. No enemies: it is just a different way to close things. The maze grows to fill your terminal. The terminal running uitop is never a target.
 
 ## Status
 

@@ -1,6 +1,7 @@
 // Keyboard handling.
 import { back, enter, moveNav, moveSel, setSort } from "./actions/navigation"
 import { closeSpot, jumpTo, spotMove, spotResults, startSearch } from "./actions/search"
+import { gameKey, startGame } from "./actions/game"
 import { askStop, doStop } from "./actions/stop"
 import { openProc } from "./actions/navigation"
 import { closeProc } from "./components/ProcModal"
@@ -42,7 +43,10 @@ export function actionKeys(key: { name: string }): boolean {
 
 renderer.keyInput.on("keypress", (key) => {
   const page = Math.max(1, renderer.height - 5)
-  if (state.spot.open) {
+  if (state.game) {
+    gameKey(key)
+    return
+  } else if (state.spot.open) {
     const sp = state.spot
     if (key.name === "escape") closeSpot()
     else if (key.name === "return") {
@@ -128,6 +132,9 @@ renderer.keyInput.on("keypress", (key) => {
       case "x":
       case "delete":
         askStop(key.sequence === "X" ? "SIGKILL" : "SIGTERM")
+        break
+      case "g":
+        startGame()
         break
       case "space":
         state.paused = !state.paused

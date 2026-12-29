@@ -69,6 +69,7 @@ export function renderHelp(ow: number, B: number): void {
         ["c  m  n", "sort by CPU / Memory / Name"],
         ["x     X", "close / force stop"],
         ["space", "pause updates"],
+        ["g", "play Memory Man: eat an app, it closes"],
         ["?     q", "help · quit"],
       ],
       11,

@@ -1,6 +1,7 @@
 // Bottom rule and key hints.
 import { back, enter, setSort } from "../actions/navigation"
 import { startSearch } from "../actions/search"
+import { startGame } from "../actions/game"
 import { askStop } from "../actions/stop"
 import { Line } from "../lib/line"
 import { C, PADX } from "../lib/theme"
@@ -30,6 +31,7 @@ export function renderFooter(W: number, dividers: number[]): void {
     key("n", "Name", () => setSort("name", state.focus === 2))
     key("x", "Close", () => askStop("SIGTERM"))
   }
+  key("g", "Game", startGame)
   key("␣", state.paused ? "Resume" : "Pause", () => (state.paused = !state.paused))
   key("?", "Help", () => (state.help = !state.help))
   key("q", "Quit", () => renderer.destroy())

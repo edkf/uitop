@@ -4,6 +4,7 @@ import { renderBrowse } from "./components/Browse"
 import { renderConfirmModal } from "./components/ConfirmModal"
 import { renderDetails } from "./components/Details"
 import { renderFooter } from "./components/Footer"
+import { renderGame } from "./components/Game"
 import { renderHelp } from "./components/Help"
 import { renderList } from "./components/List"
 import { renderProcModal } from "./components/ProcModal"
@@ -25,6 +26,7 @@ export function widths(W: number): [number, number, number] {
 }
 
 export function render(): void {
+  if (state.game) return renderGame() // the game covers everything, so skip laying out the rest
   const W = renderer.width
   const B = Math.max(3, renderer.height - 2) // the body fills everything above the footer (rule + hints)
   state.model = buildModel()
